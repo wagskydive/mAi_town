@@ -1,0 +1,182 @@
+[
+  {
+    "number": 1,
+    "title": "Project setup: repo structure, CI skeleton, env config",
+    "phase": 1,
+    "labels": ["setup", "phase-1"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Initialise the repo layout defined in docs/technical.md, create placeholder service entry points, env.example, docker-compose skeleton, and a basic CI workflow that lints + runs tests."
+  },
+  {
+    "number": 2,
+    "title": "STT Service — Whisper transcription endpoint",
+    "phase": 1,
+    "labels": ["service", "phase-1", "stt"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/stt/ with POST /transcribe. Must include VAD, faster-whisper backend, and a standalone test runner using WAV files in tests/stt/."
+  },
+  {
+    "number": 3,
+    "title": "LLM Service — Ollama chat endpoint",
+    "phase": 1,
+    "labels": ["service", "phase-1", "llm"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/llm/ with POST /chat. Accepts character name, message, and memory array. Handles prompt construction and Ollama API call."
+  },
+  {
+    "number": 4,
+    "title": "TTS Service — OmniVoice audio generation endpoint",
+    "phase": 1,
+    "labels": ["service", "phase-1", "tts"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/tts/ with POST /speak. Returns WAV. Include tts_tester.py benchmark tool measuring generation time, latency, and GPU usage."
+  },
+  {
+    "number": 5,
+    "title": "Character Service — JSON-driven character profiles",
+    "phase": 1,
+    "labels": ["service", "phase-1", "characters"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/characters/ with GET /character/{name}. Characters are data files in configs/characters/. Schema: name, voice, personality, knowledge_scope, gossip_factor, memory_depth."
+  },
+  {
+    "number": 6,
+    "title": "Memory Service — Store and retrieve conversation history",
+    "phase": 1,
+    "labels": ["service", "phase-1", "memory"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/memory/ with POST /memory/store and GET /memory/user/{name}. Pure data layer — no LLM dependency. Stores transcripts, summaries, topics, sentiment, and character interactions."
+  },
+  {
+    "number": 7,
+    "title": "Conversation Orchestrator — Call flow pipeline",
+    "phase": 1,
+    "labels": ["orchestrator", "phase-1"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement orchestrator/ thin pipeline: audio → STT → memory lookup → LLM → sentence streaming → TTS → audio output. Coordinates all Phase 1 services."
+  },
+  {
+    "number": 8,
+    "title": "GPU Manager Service — Cloud GPU lifecycle controller",
+    "phase": 1,
+    "labels": ["service", "phase-1", "infrastructure"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/gpu_manager/ with POST /gpu/start, POST /gpu/stop, GET /gpu/status. 10-minute cooldown timer. Raspberry Pi talks only to this service for infrastructure."
+  },
+  {
+    "number": 9,
+    "title": "SIP / Telephony integration — Raspberry Pi audio bridge",
+    "phase": 1,
+    "labels": ["telephony", "phase-1", "hardware"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Configure SIP stack on Pi. Route incoming call audio to STT service. Play TTS audio output back to caller. Implement GPU startup ring-tone delay flow (see design doc §11)."
+  },
+  {
+    "number": 10,
+    "title": "Startup latency UX — Ring tone + character intro during GPU boot",
+    "phase": 1,
+    "labels": ["ux", "phase-1"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Hide 10–30s cold start via narrative design. Call arrives → ring tone plays → character intro audio plays → GPU finishes booting → live conversation begins. Pre-record intro clips per character."
+  },
+  {
+    "number": 11,
+    "title": "Multi-character support — Character selection by dialled number",
+    "phase": 2,
+    "labels": ["feature", "phase-2", "characters"],
+    "milestone": "Phase 2 — Multi-Character",
+    "status": "open",
+    "assignee": null,
+    "description": "Extend telephony layer to route calls to different characters based on dialled extension. Each character loads its own profile from Character Service."
+  },
+  {
+    "number": 12,
+    "title": "Shared memory — Cross-character awareness",
+    "phase": 2,
+    "labels": ["feature", "phase-2", "memory"],
+    "milestone": "Phase 2 — Multi-Character",
+    "status": "open",
+    "assignee": null,
+    "description": "Memory Service gains shared pool. Characters with knowledge_scope=shared can read summaries from conversations with other characters. Define access permission model in character JSON."
+  },
+  {
+    "number": 13,
+    "title": "Gossip Engine — Fact-to-rumour transformation pipeline",
+    "phase": 3,
+    "labels": ["service", "phase-3", "gossip"],
+    "milestone": "Phase 3 — Gossip & RAG",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/gossip/ with POST /gossip. Input: character name + raw fact. Output: personality-filtered rumour. See design doc §7 for example transformations. Optional: scheduled background propagation job."
+  },
+  {
+    "number": 14,
+    "title": "Retrieval Service — RAG pipeline for event knowledge",
+    "phase": 3,
+    "labels": ["service", "phase-3", "retrieval"],
+    "milestone": "Phase 3 — Gossip & RAG",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/retrieval/ with POST /retrieve. Embed PDFs, schedules, notes into vector DB (FAISS or Chroma). Returns relevant document chunks for prompt injection. Swappable backend design."
+  },
+  {
+    "number": 15,
+    "title": "Event Service — Single source of truth for event context",
+    "phase": 3,
+    "labels": ["service", "phase-3", "event"],
+    "milestone": "Phase 3 — Gossip & RAG",
+    "status": "open",
+    "assignee": null,
+    "description": "Implement services/event/ with GET /event/current. Provides schedule, weather, announcements, location info, participant information. Characters retrieve the same facts and interpret them differently."
+  },
+  {
+    "number": 16,
+    "title": "Outbound calls — Character-initiated phone calls",
+    "phase": 4,
+    "labels": ["feature", "phase-4", "telephony"],
+    "milestone": "Phase 4 — Character Agency",
+    "status": "open",
+    "assignee": null,
+    "description": "Characters may initiate calls based on inactivity triggers or narrative conditions (e.g. 'I've been thinking about what you said'). Calls must feel motivated, not random. See design doc §15."
+  },
+  {
+    "number": 17,
+    "title": "Developer tooling — Per-service test harnesses",
+    "phase": 1,
+    "labels": ["tooling", "phase-1"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Create tools/: stt_tester.py, tts_tester.py, memory_browser.py, retrieval_tester.py, gossip_tester.py, character_editor.py, gpu_dashboard.py. Each tool must be runnable in isolation without full stack."
+  },
+  {
+    "number": 18,
+    "title": "Data model — Define DB schema and migration strategy",
+    "phase": 1,
+    "labels": ["data", "phase-1"],
+    "milestone": "Phase 1 — Single Character MVP",
+    "status": "open",
+    "assignee": null,
+    "description": "Define schema for Users, Calls, Characters, Memories, Relationships (user↔character, character↔character). See design doc §16. Choose DB engine (SQLite for Phase 1, Postgres for Phase 2+)."
+  }
+]
